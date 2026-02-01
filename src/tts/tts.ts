@@ -941,8 +941,13 @@ async function summarizeText(params: {
             {
               role: "user",
               content:
-                `You are an assistant that summarizes texts concisely while keeping the most important information. ` +
+                `You are an assistant that rewrites text into a concise summary optimized for being read aloud by a TTS voice. ` +
                 `Summarize the text to approximately ${targetLength} characters. Maintain the original tone and style. ` +
+                `Prefer natural spoken phrasing over literal transcription; avoid reading punctuation or symbols. ` +
+                `Do not include raw URLs, file paths, ISO timestamps, commit hashes, issue IDs, flags, or code blocks. ` +
+                `Instead, paraphrase them (e.g. "see the link in the message", "on February 1st at 6:22 PM UTC", "a commit identifier"), ` +
+                `and only keep such details if they are essential to the meaning. ` +
+                `If details are removed, replace them with a short spoken descriptor. ` +
                 `Reply only with the summary, without additional explanations.\n\n` +
                 `<text_to_summarize>\n${text}\n</text_to_summarize>`,
               timestamp: Date.now(),
